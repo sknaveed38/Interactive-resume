@@ -1,0 +1,211 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    max-width: 1300px;
+    margin: auto;
+    animation: slideInUp 0.6s ease-out;
+}
+
+.resume-form, .resume-preview-container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: all 0.3s ease;
+}
+
+.resume-form {
+    flex: 1;
+}
+
+.resume-preview-container {
+    flex: 1;
+}
+
+h2 {
+    border-bottom: 2px solid #007BFF;
+    padding-bottom: 10px;
+    margin-top: 0;
+    color: #0056b3;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, textarea:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#summaryCharCount {
+    font-size: 0.9em;
+    color: #555;
+    text-align: right;
+}
+
+.education-entry, .experience-entry {
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #f9f9f9;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills-container label {
+    background: #e9ecef;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.skills-container label:hover {
+    background: #d0d7de;
+}
+
+.skills-container input:checked + label {
+    background: #007BFF;
+    color: white;
+}
+
+.skills-container input {
+    display: none;
+}
+
+button {
+    background-image: linear-gradient(to right, #007BFF, #0056b3);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    background-size: 200% auto;
+}
+
+button:hover {
+    background-position: right center;
+}
+
+#addEducation, #addExperience {
+    margin-bottom: 20px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#clearForm {
+    background-image: linear-gradient(to right, #dc3545, #c82333);
+}
+
+/* Resume Preview Styles */
+.resume-preview {
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.resume-preview header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.resume-preview h1 {
+    margin: 0;
+    color: #0056b3;
+    transition: all 0.3s ease;
+    animation: tracking-in-expand 0.7s cubic-bezier(0.215, 0.610, 0.355, 1.000) both;
+}
+
+.resume-preview p {
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+.resume-preview section {
+    margin-bottom: 25px;
+}
+
+.resume-preview h2 {
+    color: #333;
+    border-bottom: 2px solid #007BFF;
+}
+
+#previewSkills {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#previewSkills li {
+    background: #e0e0e0;
+    padding: 8px 12px;
+    border-radius: 20px;
+    animation: popIn 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideInUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes tracking-in-expand {
+    0% { letter-spacing: -0.5em; opacity: 0; }
+    40% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+}
